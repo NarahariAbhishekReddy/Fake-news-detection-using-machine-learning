@@ -1,4 +1,6 @@
 from flask import Flask,render_template,url_for,request
+import os
+
 import joblib
 import re
 import string
@@ -6,7 +8,7 @@ import pandas as pd
 
 
 app = Flask(__name__)
-Model = joblib.load('E:/One byte/Fake_news_Detection-main (2)/Fake_news_Detection-main/model.pkl')
+Model = joblib.load(os.path.join(os.path.dirname(__file__), 'model.pkl'))
 
 @app.route('/')
 def index():
